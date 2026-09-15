@@ -1,380 +1,61 @@
-
-// PRODUTOS DA PADARIA
-
-const produtos = [
-
-    {
-        id: 1,
-        nome: "Pão Francês",
-        categoria: "pao",
-        emoji: "🥖",
-
-        preco: 0.80,
-
-        quantidade: 35,
-
-        ingredientes:
-            "Farinha de trigo, água, fermento biológico, sal e açúcar.",
-
-        nutricao: {
-            calorias: "135 kcal",
-            carboidratos: "28 g",
-            proteinas: "4 g",
-            gorduras: "1 g"
-        }
-    },
-
-
-    {
-        id: 2,
-        nome: "Pão de Leite",
-        categoria: "pao",
-        emoji: "🍞",
-
-        preco: 2.50,
-
-        quantidade: 18,
-
-        ingredientes:
-            "Farinha de trigo, leite, manteiga, ovos, açúcar e fermento.",
-
-        nutricao: {
-            calorias: "180 kcal",
-            carboidratos: "30 g",
-            proteinas: "6 g",
-            gorduras: "5 g"
-        }
-    },
-
-
-    {
-        id: 3,
-        nome: "Bolo de Chocolate",
-        categoria: "bolo",
-        emoji: "🍫",
-
-        preco: 35.00,
-
-        quantidade: 5,
-
-        ingredientes:
-            "Farinha de trigo, chocolate, ovos, leite, açúcar e manteiga.",
-
-        nutricao: {
-            calorias: "320 kcal",
-            carboidratos: "42 g",
-            proteinas: "5 g",
-            gorduras: "15 g"
-        }
-    },
-
-
-    {
-        id: 4,
-        nome: "Bolo de Cenoura",
-        categoria: "bolo",
-        emoji: "🥕",
-
-        preco: 30.00,
-
-        quantidade: 0,
-
-        ingredientes:
-            "Cenoura, farinha de trigo, ovos, açúcar, óleo e chocolate.",
-
-        nutricao: {
-            calorias: "290 kcal",
-            carboidratos: "40 g",
-            proteinas: "4 g",
-            gorduras: "12 g"
-        }
-    },
-
-
-    {
-        id: 5,
-        nome: "Coxinha de Frango",
-        categoria: "salgado",
-        emoji: "🥟",
-
-        preco: 7.00,
-
-        quantidade: 12,
-
-        ingredientes:
-            "Farinha de trigo, frango, requeijão, cebola, alho e temperos.",
-
-        nutricao: {
-            calorias: "250 kcal",
-            carboidratos: "25 g",
-            proteinas: "10 g",
-            gorduras: "12 g"
-        }
-    },
-
-
-    {
-        id: 6,
-        nome: "Pastel de Carne",
-        categoria: "salgado",
-        emoji: "🥠",
-
-        preco: 6.50,
-
-        quantidade: 0,
-
-        ingredientes:
-            "Massa de trigo, carne moída, cebola, tomate e temperos.",
-
-        nutricao: {
-            calorias: "280 kcal",
-            carboidratos: "27 g",
-            proteinas: "11 g",
-            gorduras: "14 g"
-        }
-    },
-
-
-    {
-        id: 7,
-        nome: "Brigadeiro",
-        categoria: "doce",
-        emoji: "🍫",
-
-        preco: 3.50,
-
-        quantidade: 20,
-
-        ingredientes:
-            "Leite condensado, chocolate em pó, manteiga e granulado.",
-
-        nutricao: {
-            calorias: "110 kcal",
-            carboidratos: "18 g",
-            proteinas: "2 g",
-            gorduras: "4 g"
-        }
-    },
-
-
-    {
-        id: 8,
-        nome: "Sonho de Creme",
-        categoria: "doce",
-        emoji: "🍩",
-
-        preco: 6.00,
-
-        quantidade: 8,
-
-        ingredientes:
-            "Farinha de trigo, leite, ovos, açúcar, fermento e creme.",
-
-        nutricao: {
-            calorias: "270 kcal",
-            carboidratos: "35 g",
-            proteinas: "5 g",
-            gorduras: "12 g"
-        }
-    }
-
-];
-
-// CARRINHO
-
-let carrinho = [];
-
-// MOSTRAR PRODUTOS
-
-function mostrarProdutos(lista) {
-
-    const container =
-        document.getElementById("listaProdutos");
-
-    container.innerHTML = "";
-
-
-    lista.forEach(produto => {
-
-        const disponivel = produto.quantidade > 0;
-
-
-        const card = document.createElement("article");
-
-        card.className = "produto";
-
-
-        card.innerHTML = `
-
-            <div class="imagem-produto">
-                ${produto.emoji}
-            </div>
-
-
-            <div class="informacoes">
-
-                <h3>
-                    ${produto.nome}
-                </h3>
-
-
-                <div class="
-                    estoque
-                    ${disponivel ? "disponivel" : "esgotado"}
-                ">
-
-                    ${
-                        disponivel
-                        ? `🟢 Disponível: ${produto.quantidade} unidades`
-                        : "🔴 Esgotado"
-                    }
-
-                </div>
-
-
-                <div class="preco">
-                    R$ ${produto.preco.toFixed(2)}
-                </div>
-
-
-                <div class="ingredientes">
-
-                    <h4>
-                        🥣 Ingredientes
-                    </h4>
-
-                    <p>
-                        ${produto.ingredientes}
-                    </p>
-
-                </div>
-
-
-                <div class="nutricao">
-
-                    <h4>
-                        🥗 Informações nutricionais
-                    </h4>
-
-                    <p>
-                        Calorias: ${produto.nutricao.calorias}
-                    </p>
-
-                    <p>
-                        Carboidratos:
-                        ${produto.nutricao.carboidratos}
-                    </p>
-
-                    <p>
-                        Proteínas:
-                        ${produto.nutricao.proteinas}
-                    </p>
-
-                    <p>
-                        Gorduras:
-                        ${produto.nutricao.gorduras}
-                    </p>
-
-                </div>
-
-
-                <button
-                    class="btn-comprar"
-                    onclick="adicionarCarrinho(${produto.id})"
-                    ${!disponivel ? "disabled" : ""}
-                >
-
-                    ${
-                        disponivel
-                        ? "Adicionar à cesta"
-                        : "Produto esgotado"
-                    }
-
-                </button>
-
-            </div>
-        `;
-
-
-        container.appendChild(card);
-
-    });
-
-}
-
-// FILTRAR CATEGORIAS
-
-function filtrarProdutos(categoria) {
-
-    if (categoria === "todos") {
-
-        mostrarProdutos(produtos);
-
-        return;
-    }
-
-
-    const filtrados =
-        produtos.filter(
-            produto => produto.categoria === categoria
-        );
-
-
-    mostrarProdutos(filtrados);
-}
-
-// BUSCAR PRODUTO
-
-function buscarProduto() {
-
-    const texto =
-        document
-        .getElementById("campoBusca")
-        .value
-        .toLowerCase();
-
-
-    const resultado =
-        produtos.filter(produto =>
-            produto.nome
-            .toLowerCase()
-            .includes(texto)
-        );
-
-
-    mostrarProdutos(resultado);
-}
-
-// ADICIONAR À CESTA
-
-function adicionarCarrinho(id) {
-
-    const produto =
-        produtos.find(produto => produto.id === id);
-
-
-    if (!produto || produto.quantidade <= 0) {
-
-        return;
-
-    }
-
-
-    carrinho.push(produto);
-
-
-    produto.quantidade--;
-
-
-    document.getElementById(
-        "quantidadeCarrinho"
-    ).textContent = carrinho.length;
-
-
-    mostrarProdutos(produtos);
-
-}
-
-// INICIALIZAÇÃO
-
-mostrarProdutos(produtos);
+const products=[
+{id:1,name:'Pão Francês',cat:'Pães',price:.80,image:'https://conteudo.imguol.com.br/c/entretenimento/58/2021/10/21/padocaria---pao-frances-1634836327931_v2_750x1.jpg',desc:'Crocante por fora, macio por dentro.',stock:35,tag:'Mais pedido',unit:'unid.'},
+{id:2,name:'Pão de Queijo',cat:'Pães',price:4.50,image:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Webysther_20190726110622_-_P%C3%A3o_de_queijo.jpg',desc:'Macio, dourado e perfeito para o café.',stock:18,tag:'',unit:'unid.'},
+{id:3,name:'Bolo de Chocolate',cat:'Bolos',price:35,image:'https://www.rbsdirect.com.br/filestore/6/2/6/9/9/1/5_a1ae4b2707347b3/5199626_daf9e17e2b4f828.jpeg?a=c&format=webp&h=1200&w=1600',desc:'Chocolate intenso com cobertura cremosa.',stock:5,tag:'Favorito',unit:'unid.'},
+{id:4,name:'Bolo de Cenoura',cat:'Bolos',price:30,image:'https://cozinhandodiferente.com.br/wp-content/uploads/2024/08/bolo-de-cenoura-com-cobertura-de-chocolate-bolo-brasileiro_434193-906-417x530.jpg',desc:'Massa fofinha e cobertura de chocolate.',stock:0,tag:'',unit:'unid.'},
+{id:5,name:'Coxinha de Frango',cat:'Salgados',price:7,image:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Coxinha%21.jpg',desc:'Frango temperado e massa crocante.',stock:12,tag:'Mais pedido',unit:'unid.'},
+{id:6,name:'Pastel de Carne',cat:'Salgados',price:6.50,image:'https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/brazilian_pastel_de_carne.jpg',desc:'Pastel brasileiro crocante, recheado com carne temperada.',stock:10,tag:'',unit:'unid.'},
+{id:7,name:'Brigadeiro',cat:'Doces',price:3.50,image:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Brigadeiro.jpg',desc:'Clássico brasileiro, cremoso e delicado.',stock:20,tag:'',unit:'unid.'},
+{id:8,name:'Sonho de Creme',cat:'Doces',price:6,image:'https://p2.trrsf.com/image/fget/cf/1548/0/images.terra.com/2024/07/02/958314339-sonho-de-padaria-1.jpg',desc:'Massa macia com recheio cremoso.',stock:8,tag:'',unit:'unid.'},
+{id:9,name:'Croissant',cat:'Doces',price:8.90,image:'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=1200&q=88',desc:'Folhado leve, amanteigado e dourado.',stock:9,tag:'Especial',unit:'unid.'},
+{id:10,name:'Cappuccino',cat:'Bebidas',price:5.50,image:'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=1200&q=88',desc:'Intenso, aromático e feito na hora.',stock:30,tag:'',unit:'unid.'},
+{id:11,name:'Pão Integral',cat:'Pães',price:9.50,image:'https://images.unsplash.com/photo-1608198093002-ad4e005484ec?auto=format&fit=crop&w=1200&q=88',desc:'Com grãos e fibras, sabor equilibrado.',stock:11,tag:'',unit:'unid.'},
+{id:13,name:'Pudim — Fatia',cat:'Doces',price:8,image:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Pudim_de_Leite.jpg',desc:'Fatia cremosa de pudim com calda de caramelo.',stock:8,unit:'fatia',tag:'Novo'},
+{id:14,name:'Suco de Laranja — Jarra 1L',cat:'Bebidas',price:18.59,image:'https://espaconatelie.com.br/wp-content/uploads/2024/09/suco-de-laranja-natural-1024x1024.jpg',desc:'Suco de laranja natural servido em jarra de 1 litro.',stock:12,unit:'jarra 1L',tag:'Novo'},
+{id:15,name:'Cento de Salgado',cat:'Salgados',price:19.99,image:'https://www.salgadosmaringa.com.br/assets/img/69b2f7c13a9d2.png',desc:'Cento de salgados variados para compartilhar.',stock:10,unit:'cento',tag:'Oferta'},
+{id:16,name:'X-Salada',cat:'Lanches',price:9,image:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=88',desc:'Pão, hambúrguer, queijo, salada e molho especial.',stock:10,tag:'Novo',unit:'unid.'},
+{id:17,name:'X-Caboquinho',cat:'Lanches',price:15.90,image:'https://p2.trrsf.com/image/fget/cf/1548/0/images.terra.com/2024/09/03/824832282-xcaboquinho.jpg',desc:'Sanduíche regional com tucumã, queijo e banana.',stock:10,tag:'Regional',unit:'unid.'}
+]
+let cart=JSON.parse(localStorage.getItem('padariaCarrinho')||'null'); if(!Array.isArray(cart)) cart=[]; cart=cart.map(i=>{const p=products.find(x=>x.id===i.id);return p?{...p,qty:Math.min(10,Math.max(1,Number(i.qty)||1))}:null}).filter(Boolean);
+let selectedCat='Todos',pay='pix',otpState=null,otpAttempts=0,otpExpires=0,lockUntil=0,sessionTimer=null;
+let favorites=[];
+try{const savedFav=JSON.parse(localStorage.getItem('padariaFavoritos')||'[]');if(Array.isArray(savedFav))favorites=savedFav.map(Number).filter(Number.isFinite)}catch{favorites=[]}
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s), money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const FALLBACK_IMG='https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=88';
+
+const USER_KEY='padariaUsuarioSeguro', SESSION_KEY='padariaSessaoSeguro', ORDERS_KEY='padariaPedidosSeguro';
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+function readUser(){try{return JSON.parse(localStorage.getItem(USER_KEY)||'null')}catch{return null}}
+function readSession(){try{return JSON.parse(localStorage.getItem(SESSION_KEY)||'null')}catch{return null}}
+async function hash(text){const data=new TextEncoder().encode(text),buf=await crypto.subtle.digest('SHA-256',data);return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+function strongPassword(p){return p.length>=8&&/[A-Z]/.test(p)&&/[a-z]/.test(p)&&/\d/.test(p)&&/[^A-Za-z0-9]/.test(p)}
+function generateOtp(){const a=new Uint32Array(1);crypto.getRandomValues(a);return String(a[0]%1000000).padStart(6,'0')}
+function maskEmail(e){const [u,d]=e.split('@');return `${(u||'').slice(0,2)}***@${d||''}`}
+function maskPhone(p){const d=(p||'').replace(/\D/g,'');return d.length>=4?`(**) *****-${d.slice(-4)}`:'seu celular'}
+function save(){localStorage.setItem('padariaCarrinho',JSON.stringify(cart));renderCart()}
+function renderCategories(){const cats=['Todos',...new Set(products.map(p=>p.cat))];$('#categories').innerHTML=cats.map(c=>`<button class="cat ${c===selectedCat?'active':''}" data-cat="${c}">${c}</button>`).join('');$$('.cat').forEach(b=>b.onclick=()=>{selectedCat=b.dataset.cat;renderCategories();renderProducts()})}
+function renderProducts(){let q=($('#searchInput').value||$('#headerSearch').value||'').toLowerCase(),list=products.filter(p=>(selectedCat==='Todos'||p.cat===selectedCat)&&`${p.name} ${p.desc}`.toLowerCase().includes(q));const sort=$('#sortSelect').value;if(sort==='priceAsc')list.sort((a,b)=>a.price-b.price);if(sort==='priceDesc')list.sort((a,b)=>b.price-a.price);if(sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name));$('#productsGrid').innerHTML=list.length?list.map(p=>`<article class="product-card" data-product-id="${p.id}"><div class="product-image"><img src="${p.image}" alt="${p.name}" loading="lazy"><button class="favorite-btn ${favorites.includes(p.id)?'liked':''}" data-fav="${p.id}" aria-label="Favoritar ${p.name}">${favorites.includes(p.id)?'♥':'♡'}</button>${p.tag?`<span class="product-tag">${p.tag}</span>`:''}</div><div class="product-info"><h3>${p.name}</h3><p>${p.desc}</p><div class="product-row"><strong class="price">${money(p.price)} <small>/ ${p.unit||'unid.'}</small></strong></div><div class="stock ${p.stock?'':'out'}">${p.stock?'Em estoque ('+p.stock+')':'Esgotado'}</div><button class="add" data-id="${p.id}" ${p.stock?'':'disabled'}>${p.stock?'🛒 &nbsp; Adicionar ao carrinho':'Produto esgotado'}</button></div></article>`).join(''):'<div class="empty">Nenhum produto encontrado.</div>';$$('.add').forEach(b=>b.onclick=()=>add(+b.dataset.id));$$('[data-product-id]').forEach(card=>card.onclick=e=>{if(e.target.closest('button'))return;openProduct(+card.dataset.productId)});$$('[data-fav]').forEach(b=>b.onclick=e=>{e.stopPropagation();toggleFavorite(+b.dataset.fav)})}
+function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem('padariaFavoritos',JSON.stringify(favorites));renderProducts();toast(favorites.includes(id)?'Adicionado aos favoritos.':'Removido dos favoritos.')}
+function openProduct(id){const p=products.find(x=>x.id===id);if(!p)return;$('#productDetail').innerHTML=`<div class="detail-grid"><div class="detail-image"><img src="${p.image}" alt="${p.name}"></div><div class="detail-copy"><span class="eyebrow">${p.cat.toUpperCase()}</span><h2>${p.name}</h2><p>${p.desc}</p><strong class="detail-price">${money(p.price)} <small>/ ${p.unit||'unid.'}</small></strong><div class="detail-stock ${p.stock?'':'out'}">${p.stock?'✓ Em estoque — '+p.stock+' disponíveis':'Esgotado'}</div><div class="detail-actions"><button class="checkout-btn" id="detailAdd" ${p.stock?'':'disabled'}>Adicionar à cesta 🛒</button><button class="favorite-large" id="detailFav">${favorites.includes(p.id)?'♥ Remover dos favoritos':'♡ Favoritar'}</button></div></div></div>`;$('#productModal').classList.add('show');$('#detailAdd')?.addEventListener('click',()=>{add(p.id);$('#productModal').classList.remove('show')});$('#detailFav')?.addEventListener('click',()=>{toggleFavorite(p.id);$('#productModal').classList.remove('show');openProduct(p.id)})}
+function add(id){const p=products.find(x=>x.id===id);if(!p||!p.stock)return;const i=cart.find(x=>x.id===id);i?i.qty++:cart.push({...p,qty:1});save();toast(`${p.name} adicionado à cesta`)}
+function renderCart(){const count=cart.reduce((s,i)=>s+i.qty,0),total=cart.reduce((s,i)=>s+i.price*i.qty,0);$('#cartCount').textContent=count;$('#cartBadge').textContent=count;$('#subtotal').textContent=money(total);$('#cartTotal').textContent=money(total);$('#cartItems').innerHTML=cart.length?cart.map(i=>`<div class="cart-row"><div class="cart-thumb"><img src="${i.image}" alt="${i.name}" referrerpolicy="no-referrer"></div><div><h4>${i.name}</h4><span class="item-price">${money(i.price)}</span><div class="qty"><button data-a="minus" data-id="${i.id}">−</button><b>${i.qty}</b><button data-a="plus" data-id="${i.id}">+</button></div></div><strong>${money(i.price*i.qty)}</strong></div>`).join(''):'<div class="empty">Sua cesta está vazia.</div>';$$('[data-a]').forEach(b=>b.onclick=()=>change(+b.dataset.id,b.dataset.a))}
+function change(id,a){const i=cart.find(x=>x.id===id);if(!i)return;if(a==='plus'&&i.qty<10)i.qty++;else if(a==='minus')i.qty--;if(i.qty<=0)cart=cart.filter(x=>x.id!==id);save()}
+function openCheckout(){if(!cart.length)return toast('Adicione produtos à cesta primeiro.');const u=readUser();$('#receiptEmail').value=u?.email||'';$('#receiptPhone').value=u?.phone||'';$('#checkoutModal').classList.add('show');selectPay('pix')}
+function selectPay(x){pay=x;$$('.pay-option').forEach(b=>b.classList.toggle('active',b.dataset.pay===x));['pix','card','cash'].forEach(k=>$(`#${k}Fields`).classList.toggle('hidden',k!==x))}
+function openAccount(){const u=readUser();$('#accountModal').classList.add('show');$('#accountBody').innerHTML=u?`<div class="account-summary"><div class="account-avatar">${(u.name||'C').charAt(0).toUpperCase()}</div><b>${u.name}</b><span>${u.email}</span><span>${u.phone||'Telefone não informado'}</span><small>🔐 MFA ativo • senha protegida por hash • sessão com expiração</small></div>`:'<p>Nenhuma conta carregada.</p>'}
+function createOtp(){const u=readUser();if(!u)return;const code=generateOtp();otpState={code,uid:u.email};otpAttempts=0;otpExpires=Date.now()+5*60*1000;$('#demoOtp').textContent=code;$('#otpDestination').textContent=`Código enviado (simulação) para ${maskEmail(u.email)} e ${maskPhone(u.phone)}.`;$('#otpInput').value='';$('#otpModal').classList.add('show');startOtpTimer();}
+function startOtpTimer(){clearInterval(window.otpTimerId);window.otpTimerId=setInterval(()=>{const left=Math.max(0,otpExpires-Date.now());$('#otpTimer').textContent=left?`Código válido por ${Math.ceil(left/1000)}s`:'Código expirado. Gere outro.';if(!left)clearInterval(window.otpTimerId)},250)}
+function establishSession(u){const s={email:u.email,createdAt:Date.now(),lastActivity:Date.now()};localStorage.setItem(SESSION_KEY,JSON.stringify(s));$('#securityGate').classList.add('hidden');$('#app').classList.remove('hidden');setupSessionWatch();renderOrders()}
+function setupSessionWatch(){clearInterval(sessionTimer);sessionTimer=setInterval(()=>{const s=readSession();if(!s)return;const idle=Date.now()-s.lastActivity;if(idle>30*60*1000){logout(true)}},15000);['click','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{const s=readSession();if(s){s.lastActivity=Date.now();localStorage.setItem(SESSION_KEY,JSON.stringify(s))}},{passive:true}))}
+function logout(expired=false){localStorage.removeItem(SESSION_KEY);clearInterval(sessionTimer);$('#app').classList.add('hidden');$('#securityGate').classList.remove('hidden');$('#gateLoginForm').classList.remove('hidden');$('#gateRegisterForm').classList.add('hidden');$('#gateTitle').textContent='Entrar com segurança';$('#gateSubtitle').textContent=expired?'Sua sessão expirou por inatividade. Entre novamente e confirme o segundo fator.':'Informe seu e-mail e senha. Depois enviaremos um código de 6 dígitos para confirmar sua identidade.';if(expired)toast('Sessão encerrada por segurança.')}
+async function loginFirstFactor(e){e.preventDefault();if(Date.now()<lockUntil)return toast('Muitas tentativas. Aguarde alguns minutos.');const u=readUser();if(!u)return toast('Nenhuma conta encontrada. Cadastre-se primeiro.');const email=$('#gateEmail').value.trim().toLowerCase(),pass=$('#gatePassword').value;if(u.email!==email||u.passwordHash!==await hash(pass)){otpAttempts++;if(otpAttempts>=5){lockUntil=Date.now()+2*60*1000;otpAttempts=0}return toast('E-mail ou senha inválidos.')}createOtp()}
+async function register(e){e.preventDefault();const name=$('#gateName').value.trim(),email=$('#gateRegEmail').value.trim().toLowerCase(),phone=$('#gatePhone').value.trim(),pass=$('#gateRegPassword').value;if(!strongPassword(pass))return toast('Crie uma senha com 8+ caracteres, maiúscula, minúscula, número e símbolo.');if(!/^\S+@\S+\.\S+$/.test(email))return toast('Informe um e-mail válido.');if(phone.replace(/\D/g,'').length<10)return toast('Informe um celular válido.');const u={name,email,phone,passwordHash:await hash(pass),createdAt:Date.now()};localStorage.setItem(USER_KEY,JSON.stringify(u));toast('Conta criada. Agora confirme o segundo fator.');createOtp()}
+function verifyOtp(e){e.preventDefault();if(!otpState)return;const input=$('#otpInput').value.trim();if(Date.now()>otpExpires)return toast('Código expirado. Gere outro código.');if(input!==otpState.code){otpAttempts++;if(otpAttempts>=3){$('#otpModal').classList.remove('show');return toast('Muitas tentativas de MFA. Faça login novamente.')}return toast('Código MFA incorreto.');}const u=readUser();$('#otpModal').classList.remove('show');establishSession(u);toast('Autenticação multifator concluída!')}
+function saveOrder(order){const list=JSON.parse(localStorage.getItem(ORDERS_KEY)||'[]');list.unshift(order);localStorage.setItem(ORDERS_KEY,JSON.stringify(list.slice(0,20)))}
+function renderOrders(){const list=JSON.parse(localStorage.getItem(ORDERS_KEY)||'[]');const mine=list.filter(x=>x.email===readUser()?.email);$('#ordersInfo').textContent=mine.length?`${mine.length} pedido(s) registrado(s) nesta demonstração.`:'Seus pedidos confirmados aparecerão aqui.';$('#ordersList').innerHTML=mine.length?mine.slice(0,3).map(o=>`<div class="order-card"><b>Pedido #${o.id}</b><span>${o.date}</span><strong>${money(o.total)}</strong><small>${o.payment} • comprovante: ${o.email}</small></div>`).join(''):'<div class="order-empty">Nenhum pedido ainda.</div>'}
+$('#searchInput').oninput=()=>{$('#headerSearch').value=$('#searchInput').value;renderProducts()};$('#headerSearch').oninput=()=>{$('#searchInput').value=$('#headerSearch').value;renderProducts()};$('#sortSelect').onchange=renderProducts;$('#checkoutBtn').onclick=openCheckout;$('#closeCheckout').onclick=()=>$('#checkoutModal').classList.remove('show');$('#closeReceipt').onclick=()=>$('#receiptModal').classList.remove('show');$('#newOrder').onclick=()=>$('#receiptModal').classList.remove('show');$$('.pay-option').forEach(b=>b.onclick=()=>selectPay(b.dataset.pay));$('#cashReceived').oninput=()=>{const total=cart.reduce((s,i)=>s+i.price*i.qty,0),v=+$('#cashReceived').value||0;$('#changeValue').textContent=money(Math.max(0,v-total))};
+$('#checkoutForm').onsubmit=e=>{e.preventDefault();const total=cart.reduce((s,i)=>s+i.price*i.qty,0),email=$('#receiptEmail').value.trim().toLowerCase(),phone=$('#receiptPhone').value.trim();if(!/^\S+@\S+\.\S+$/.test(email))return toast('Informe um e-mail válido para o comprovante.');if(phone.replace(/\D/g,'').length<10)return toast('Informe um telefone válido.');if(pay==='pix'&&!$('#pixConfirm').checked)return toast('Confirme o pagamento via PIX.');if(pay==='card'&&!/^\d{4}$/.test($('#cardLast4').value.trim()))return toast('Informe apenas os 4 últimos dígitos do cartão.');if(pay==='cash'&&(+$('#cashReceived').value||0)<total)return toast('O valor recebido é menor que o total.');const u=readUser(),order={id:String(Date.now()).slice(-8),date:new Date().toLocaleString('pt-BR'),email,phone,total,payment:pay==='pix'?'PIX':pay==='card'?'Cartão':'Dinheiro',items:cart.map(i=>({name:i.name,qty:i.qty,price:i.price}))};saveOrder(order);$('#receiptName').textContent=(u?.name||'cliente').split(' ')[0];$('#receiptBody').innerHTML=`<div class="receipt-summary">${order.items.map(i=>`<div class="receipt-line"><span>${i.qty}× ${i.name}</span><b>${money(i.qty*i.price)}</b></div>`).join('')}<hr><div class="receipt-line"><strong>Total</strong><strong>${money(total)}</strong></div><div class="receipt-line"><span>Pagamento</span><span>${order.payment}</span></div><div class="receipt-line"><span>Comprovante</span><span>${email}</span></div><div class="receipt-line"><span>Telefone</span><span>${phone}</span></div></div>`;$('#receiptActions').innerHTML=`<a class="map-btn receipt-mail" href="mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent('Comprovante Sabor & Pão — Pedido #'+order.id)}&body=${encodeURIComponent('Pedido #'+order.id+'\nTotal: '+money(total)+'\nPagamento: '+order.payment+'\nObrigado por comprar na Sabor & Pão.')}">Abrir e-mail para enviar</a>`;cart=[];save();renderOrders();$('#checkoutModal').classList.remove('show');$('#receiptModal').classList.add('show')};
+$('#cartBtn').onclick=()=>{document.querySelector('#cartPanel')?.scrollIntoView({behavior:'smooth',block:'nearest'});document.querySelector('#mobileCart')?.classList.add('show');document.querySelector('#drawerOverlay')?.classList.add('show')};$('#closeCart').onclick=()=>{document.querySelector('#mobileCart')?.classList.remove('show');document.querySelector('#drawerOverlay')?.classList.remove('show')};$('#drawerOverlay').onclick=()=>{document.querySelector('#mobileCart')?.classList.remove('show');document.querySelector('#drawerOverlay')?.classList.remove('show')};$('#accountBtn').onclick=openAccount;$('#closeAccount').onclick=()=>$('#accountModal').classList.remove('show');$('#logoutBtn').onclick=()=>{$('#accountModal').classList.remove('show');logout(false)};$('#gateLoginForm').onsubmit=loginFirstFactor;$('#gateRegisterForm').onsubmit=register;$('#gateToggle').onclick=()=>{const reg=$('#gateRegisterForm').classList.toggle('hidden');$('#gateLoginForm').classList.toggle('hidden');$('#gateTitle').textContent=reg?'Criar conta protegida':'Entrar com segurança';$('#gateSubtitle').textContent=reg?'Cadastre seus dados. A conta será protegida por senha com hash e MFA.':'Informe seu e-mail e senha. Depois enviaremos um código de 6 dígitos para confirmar sua identidade.';$('#gateToggle').innerHTML=reg?'Já tenho uma conta. <b>Entrar</b>':'Ainda não tenho conta. <b>Cadastrar</b>'};$('#otpForm').onsubmit=verifyOtp;$('#resendOtp').onclick=createOtp;$('#closeOtp').onclick=()=>$('#otpModal').classList.remove('show');const heroSlides=['https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=2200&q=90','https://images.unsplash.com/photo-1742299807255-1883cc728229?auto=format&fit=crop&fm=jpg&q=82&w=2200','https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=2200&q=90'];let heroIndex=0;function setHero(i){heroIndex=(i+heroSlides.length)%heroSlides.length;$('.hero').style.backgroundImage=`url('${heroSlides[heroIndex]}')`;$$('.hero-dots i').forEach((d,n)=>d.classList.toggle('active',n===heroIndex))}$('#heroPrev').onclick=()=>setHero(heroIndex-1);$('#heroNext').onclick=()=>setHero(heroIndex+1);setInterval(()=>setHero(heroIndex+1),6500);$('#closeProduct').onclick=()=>$('#productModal').classList.remove('show');
+document.addEventListener('error',e=>{const img=e.target;if(img&&img.tagName==='IMG'&&!img.dataset.fallback){img.dataset.fallback='1';img.src=FALLBACK_IMG}},true);
+function init(){renderCategories();renderProducts();renderCart();const s=readSession(),u=readUser();if(s&&u&&s.email===u.email&&Date.now()-s.lastActivity<30*60*1000){establishSession(u)}else{localStorage.removeItem(SESSION_KEY);$('#securityGate').classList.remove('hidden');$('#app').classList.add('hidden')}}
+init();

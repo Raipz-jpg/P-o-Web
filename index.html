@@ -1,116 +1,72 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Pãos&Web - Padaria</title>
-
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Sabor & Pão — padaria e café. Projeto acadêmico com autenticação multifator demonstrativa.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://images.unsplash.com https://conteudo.imguol.com.br https://commons.wikimedia.org https://www.rbsdirect.com.br https://cozinhandodiferente.com.br https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com https://p2.trrsf.com https://espaconatelie.com.br https://www.salgadosmaringa.com.br data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';">
+<title>Sabor & Pão | Padaria</title>
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+<div id="toast" class="toast"></div>
 
-    <!-- CABEÇALHO -->
-    <header class="cabecalho">
+<!-- Tela obrigatória de autenticação -->
+<section id="securityGate" class="security-gate">
+  <div class="security-visual">
+    <div class="security-brand">✦ <span>Sabor <b>&</b> Pão</span><small>PADARIA</small></div>
+    <div class="security-copy"><span class="eyebrow light">ACESSO PROTEGIDO</span><h1>Seu pedido começa com <strong>segurança.</strong></h1><p>Entre com sua conta e confirme um segundo fator antes de acessar a loja.</p></div>
+    <div class="security-pills"><span>🔐 MFA</span><span>🛡️ Sessão protegida</span><span>✓ Projeto acadêmico</span></div>
+  </div>
+  <div class="security-panel">
+    <div class="security-card">
+      <div class="security-icon">🔐</div>
+      <span class="eyebrow">AUTENTICAÇÃO MULTIFATOR</span>
+      <h2 id="gateTitle">Entrar com segurança</h2>
+      <p id="gateSubtitle">Informe seu e-mail e senha. Depois enviaremos um código de 6 dígitos para confirmar sua identidade.</p>
+      <form id="gateLoginForm" class="auth-form">
+        <label>E-mail<input id="gateEmail" type="email" autocomplete="username" required placeholder="voce@email.com"></label>
+        <label>Senha<input id="gatePassword" type="password" autocomplete="current-password" required placeholder="Sua senha"></label>
+        <button class="checkout-btn full" type="submit">Continuar para o segundo fator <span>→</span></button>
+      </form>
+      <form id="gateRegisterForm" class="auth-form hidden">
+        <label>Nome completo<input id="gateName" autocomplete="name" required placeholder="Seu nome"></label>
+        <label>E-mail<input id="gateRegEmail" type="email" autocomplete="email" required placeholder="voce@email.com"></label>
+        <label>Celular<input id="gatePhone" type="tel" autocomplete="tel" required placeholder="(92) 99999-9999"></label>
+        <label>Senha forte<input id="gateRegPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Mínimo de 8 caracteres"></label>
+        <small class="password-hint">Use letras maiúsculas, minúsculas, números e símbolo.</small>
+        <button class="checkout-btn full" type="submit">Criar conta e verificar <span>→</span></button>
+      </form>
+      <button id="gateToggle" class="switch-auth">Ainda não tenho conta. <b>Cadastrar</b></button>
+      <div class="security-note">Demonstração acadêmica: o segundo fator é simulado localmente. Em produção, o OTP deve ser enviado por um servidor seguro via e-mail/SMS ou aplicativo autenticador.</div>
+    </div>
+  </div>
+</section>
 
-        <div class="logo">
-            <span class="icone-logo">🥖</span>
+<div id="otpModal" class="modal-wrap security-modal"><div class="modal otp-modal"><button class="modal-close" id="closeOtp" aria-label="Fechar">×</button><div class="security-icon">🔑</div><span class="eyebrow">SEGUNDO FATOR</span><h2>Confirme sua identidade</h2><p id="otpDestination">Digite o código de 6 dígitos enviado ao seu contato cadastrado.</p><div class="otp-demo"><span>Código de demonstração</span><strong id="demoOtp">------</strong><small>Em um sistema real, este código não seria exibido na tela.</small></div><form id="otpForm" class="otp-form"><input id="otpInput" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="one-time-code" placeholder="000000" required><button class="checkout-btn full">Verificar e entrar ✓</button></form><button id="resendOtp" class="switch-auth">Gerar novo código</button><small id="otpTimer" class="otp-timer"></small></div></div>
 
-            <div>
-                <h1>Pãos<span>&</span>Web</h1>
-                <p>O sabor que conecta você</p>
-            </div>
-        </div>
+<div id="app" class="app hidden">
+<header class="site-header">
+  <a href="#inicio" class="brand"><span class="brand-emblem" aria-hidden="true">◒</span><span>Sabor <b>&</b> Pão<small>PADARIA & CAFÉ</small></span></a>
+  <nav class="main-nav"><a class="active" href="#inicio">⌂&nbsp; Início</a><a href="#produtos">Produtos</a><a href="#sobre">Sobre Nós</a><a href="#pedidos">Meus Pedidos</a><a href="#contato">Contato</a></nav>
+  <div class="header-tools"><label class="header-search"><input id="headerSearch" placeholder="Buscar produtos..." autocomplete="off"><span>⌕</span></label><button id="accountBtn" class="round-btn" aria-label="Minha conta">♙</button><button id="cartBtn" class="round-btn cart-btn" aria-label="Abrir carrinho">🛒<i id="cartCount">0</i></button></div>
+</header>
+<main>
+<section id="inicio" class="hero"><button class="hero-arrow left" id="heroPrev">‹</button><button class="hero-arrow right" id="heroNext">›</button><div class="hero-overlay"></div><div class="hero-content"><span class="eyebrow">PADARIA SABOR & PÃO</span><h1>Pães fresquinhos<br><strong>todos os dias!</strong></h1><p>Qualidade, sabor e tradição<br>em cada mordida.</p><a href="#produtos" class="gold-btn">🛒 &nbsp; Ver Produtos</a></div><div class="hero-dots"><i class="active"></i><i></i><i></i></div></section>
+<section class="benefits"><div><span>❖</span><article><b>Ingredientes de Qualidade</b><small>Produtos selecionados para<br>você e sua família.</small></article></div><div><span>▣</span><article><b>Entrega Rápida</b><small>Receba no conforto<br>da sua casa.</small></article></div><div><span>♢</span><article><b>Compra Segura</b><small>Seus dados protegidos<br>em todas as etapas.</small></article></div><div><span>★</span><article><b>Tradição e Sabor</b><small>Mais de 20 anos<br>no seu dia a dia.</small></article></div></section>
+<section id="produtos" class="shop-layout"><aside class="left-sidebar"><div class="side-card"><h3>Categorias</h3><div id="categories"></div></div><div class="side-card search-card"><h3>Buscar</h3><label class="side-search"><input id="searchInput" placeholder="Digite o nome do produto..." autocomplete="off"><span>⌕</span></label></div><div class="promo-card"><div><b>Café da manhã<br>mais completo!</b><small>Pães, bolos e muito mais.</small></div></div></aside><section class="catalog"><div class="catalog-head"><h2>Nossos Produtos</h2><label>Ordenar por:<select id="sortSelect"><option value="popular">Mais populares</option><option value="priceAsc">Menor preço</option><option value="priceDesc">Maior preço</option><option value="name">Nome</option></select></label></div><div id="productsGrid" class="products-grid"></div></section><aside id="cartPanel" class="cart-panel"><div class="cart-head"><h3>🛒 &nbsp;Minha Cesta <span id="cartBadge">0</span></h3></div><div id="cartItems" class="cart-items"></div><div class="cart-summary"><div><span>Subtotal</span><b id="subtotal">R$ 0,00</b></div><div><span>Entrega</span><b>R$ 0,00</b></div><div class="total"><span>Total</span><strong id="cartTotal">R$ 0,00</strong></div><button id="checkoutBtn" class="checkout-btn">Finalizar Compra <span>›</span></button></div></aside></section>
+<section id="sobre" class="about-strip"><div class="about-photo"></div><div><span class="eyebrow">SOBRE A SABOR & PÃO</span><h2>Tradição que chega quentinha à sua mesa.</h2><p>Receitas preparadas diariamente, ingredientes selecionados e aquele cuidado de uma padaria que entende o que você gosta.</p><a href="#contato">Conheça nossa padaria →</a></div></section>
+<section id="pedidos" class="orders-strip"><div><span class="eyebrow">MEUS PEDIDOS</span><h2>Histórico da sua experiência.</h2><p id="ordersInfo">Seus pedidos confirmados aparecerão aqui.</p></div><div id="ordersList" class="orders-list"></div></section>
+<section id="contato" class="contact"><div><span class="eyebrow">VISITE A SABOR & PÃO</span><h2>Estamos em Manaus</h2><p><b>Endereço de referência acadêmica</b><br>Rua Libertador, 120 — Adrianópolis<br>Manaus — AM, 69053-090</p><p class="contact-security">🔒 Atendimento e comprovantes: informe e-mail e telefone na finalização.</p></div><a class="map-btn" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Rua+Libertador+120+Adrianopolis+Manaus+AM">Ver localização ↗</a></section>
+</main>
+<footer><div class="brand"><span class="brand-emblem" aria-hidden="true">◒</span><span>Sabor <b>&</b> Pão<small>PADARIA & CAFÉ</small></span></div><p>Feito fresco. Servido com carinho.</p><small>© 2026 Sabor & Pão • Projeto acadêmico</small></footer>
+</div>
 
-        <!-- CESTA NO CANTO SUPERIOR DIREITO -->
-        <div class="cesta">
-            🧺
-            <span id="quantidadeCarrinho">0</span>
-        </div>
+<div id="productModal" class="modal-wrap"><div class="modal product-modal"><button class="modal-close" id="closeProduct" aria-label="Fechar">×</button><div id="productDetail"></div></div></div>
 
-    </header>
+<div id="drawerOverlay" class="drawer-overlay"></div><aside id="mobileCart" class="mobile-cart"><div class="mobile-cart-head"><h3>Minha Cesta</h3><button id="closeCart">×</button></div><div id="mobileCartItems"></div></aside>
 
-
-    <!-- MENU PRINCIPAL -->
-    <nav class="menu">
-
-        <button onclick="filtrarProdutos('todos')">
-            Todos
-        </button>
-
-        <button onclick="filtrarProdutos('pao')">
-            🥖 Pães
-        </button>
-
-        <button onclick="filtrarProdutos('bolo')">
-            🎂 Bolos
-        </button>
-
-        <button onclick="filtrarProdutos('salgado')">
-            🥟 Salgados
-        </button>
-
-        <button onclick="filtrarProdutos('doce')">
-            🍰 Doces
-        </button>
-
-    </nav>
-
-
-    <!-- APRESENTAÇÃO -->
-    <section class="apresentacao">
-
-        <h2>Bem-vindo à Pãos&Web!</h2>
-
-        <p>
-            Confira nossos produtos, ingredientes,
-            informações nutricionais, preços e estoque.
-        </p>
-
-        <input
-            type="text"
-            id="campoBusca"
-            placeholder="🔎 Procurar produto..."
-            onkeyup="buscarProduto()"
-        >
-
-    </section>
-
-
-    <!-- PRODUTOS -->
-    <main>
-
-        <h2 class="titulo-produtos">
-            Nossos produtos
-        </h2>
-
-        <section id="listaProdutos" class="produtos">
-
-            <!-- PRODUTOS SERÃO INSERIDOS PELO JAVASCRIPT -->
-
-        </section>
-
-    </main>
-
-
-    <!-- RODAPÉ -->
-    <footer>
-
-        <h3>Pãos&Web 🥖</h3>
-
-        <p>
-            Padaria, sabor e tecnologia em um só lugar.
-        </p>
-
-        <p>
-            © 2026 Pãos&Web - Todos os direitos reservados.
-        </p>
-
-    </footer>
-
-
-    <script src="script.js"></script>
-
-</body>
-</html>
+<div id="checkoutModal" class="modal-wrap"><div class="modal"><button class="modal-close" id="closeCheckout">×</button><span class="eyebrow">FINALIZAÇÃO SEGURA</span><h2>Quase lá!</h2><p>Informe onde deseja receber o comprovante e escolha o pagamento.</p><form id="checkoutForm"><div class="contact-fields"><label>E-mail para o comprovante<input id="receiptEmail" type="email" autocomplete="email" required placeholder="voce@email.com"></label><label>Telefone para contato<input id="receiptPhone" type="tel" autocomplete="tel" required placeholder="(92) 99999-9999"></label></div><div class="payment-options"><button type="button" class="pay-option active" data-pay="pix"><b>PIX</b><small>Confirmação simulada</small></button><button type="button" class="pay-option" data-pay="card"><b>Cartão</b><small>Não armazenamos o cartão</small></button><button type="button" class="pay-option" data-pay="cash"><b>Dinheiro</b><small>Com cálculo de troco</small></button></div><div id="pixFields" class="pay-fields"><div class="pix-box"><div class="pix-qr-wrap"><img src="assets/pix-ficticio.png" alt="QR Code PIX fictício para demonstração"></div><div><strong>QR Code PIX fictício</strong><small>Use apenas para apresentação acadêmica. Este código não realiza pagamento real.</small></div></div><label class="check"><input type="checkbox" id="pixConfirm"> Confirmo o pagamento via PIX.</label></div><div id="cardFields" class="pay-fields hidden"><label>Últimos 4 dígitos do cartão<input id="cardLast4" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="1234"></label><small class="privacy-line">Por segurança, este projeto não solicita nem armazena o número completo do cartão, CVV ou senha.</small></div><div id="cashFields" class="pay-fields hidden"><label>Valor recebido<input id="cashReceived" type="number" min="0" step="0.01" placeholder="R$ 0,00"></label><p>Troco: <strong id="changeValue">R$ 0,00</strong></p></div><button class="checkout-btn full" type="submit">Confirmar pedido ✓</button></form></div></div>
+<div id="receiptModal" class="modal-wrap"><div class="modal receipt"><button class="modal-close" id="closeReceipt">×</button><div class="success">✓</div><span class="eyebrow">PEDIDO CONFIRMADO</span><h2>Obrigado, <span id="receiptName">cliente</span>!</h2><p>Pedido registrado. O comprovante foi preparado para o contato informado.</p><div id="receiptBody"></div><div id="receiptActions" class="receipt-actions"></div><button id="newOrder" class="checkout-btn full">Voltar ao cardápio</button></div></div>
+<div id="accountModal" class="modal-wrap"><div class="modal"><button class="modal-close" id="closeAccount">×</button><span class="eyebrow">MINHA CONTA</span><h2 id="authTitle">Conta protegida</h2><p id="authSubtitle">Sua sessão usa autenticação multifator e expira após período de inatividade.</p><div id="accountBody"></div><button id="logoutBtn" class="logout-link">Sair da conta</button></div></div>
+<script src="script.js"></script>
+</body></html>
